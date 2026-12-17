@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Sistema Delivery{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'pedidos/delivery.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <nav class="container nav-content" aria-label="Navegación principal">
+            <a class="navbar-brand" href="{% url 'listar_pedidos' %}">Sistema Delivery</a>
+            {% if user.is_authenticated %}
+                <div class="nav-links">
+                    <a href="{% url 'listar_pedidos' %}">Pedidos</a>
+                    <a href="{% url 'crear_pedido' %}">Nuevo pedido</a>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button class="nav-button" type="submit">Cerrar sesión</button>
+                    </form>
+                </div>
+            {% endif %}
+        </nav>
+    </header>
+    <main class="container py-4">{% block contenido %}{% endblock %}</main>
+</body>
+</html>

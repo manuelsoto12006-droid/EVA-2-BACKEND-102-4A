@@ -1,0 +1,27 @@
+{% extends 'pedidos/base.html' %}
+{% block titulo %}Iniciar sesión | Sistema Delivery{% endblock %}
+{% block contenido %}
+<section class="card login-card" aria-labelledby="titulo-login">
+    <div class="card-body p-4">
+        <h1 id="titulo-login">Iniciar sesión</h1>
+        <p class="text-secondary">Accede a la gestión de pedidos.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+                <div class="alert alert-danger" role="alert">
+                    {{ form.non_field_errors }}
+                    {% for campo in form %}{{ campo.errors }}{% endfor %}
+                </div>
+            {% endif %}
+            {% for campo in form %}
+                <div class="mb-3">
+                    <label class="form-label" for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+                    {{ campo }}
+                </div>
+            {% endfor %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="btn btn-primary" type="submit">Ingresar</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
