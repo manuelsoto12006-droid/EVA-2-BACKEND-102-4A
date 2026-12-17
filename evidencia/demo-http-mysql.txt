@@ -1,0 +1,22 @@
+OK Redirección de visitante - HTTP 200
+OK Login web inválido - HTTP 200
+OK Login web correcto - HTTP 200
+OK CSS local - HTTP 200
+OK API sin token - HTTP 401
+OK API con token inválido - HTTP 401
+OK Generación de token - HTTP 200
+OK POST con teléfono inválido - HTTP 400
+OK POST crea pedido - HTTP 201
+OK SQL independiente verifica el alta en pedidos_pedido
+OK GET lista - HTTP 200
+OK GET por ID - HTTP 200
+OK PUT incompleto - HTTP 400
+OK PUT cambia estado - HTTP 200
+OK La interfaz refleja el cambio - HTTP 200
+OK MySQL y la web comparten el pedido actualizado
+OK DELETE elimina pedido - HTTP 204
+OK GET después de eliminar - HTTP 404
+OK SQL independiente confirma ausencia del pedido eliminado
+OK Revocar token - HTTP 204
+OK Token revocado - HTTP 401
+OK Cerrar sesión web - HTTP 200
